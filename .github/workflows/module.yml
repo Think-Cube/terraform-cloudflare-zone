@@ -1,0 +1,20 @@
+name: Module
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "53 4 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  module:
+    permissions:
+      contents: read
+    uses: Think-Cube/workflows/.github/workflows/terraform-module.yml@v1.9.1
+    with:
+      lowest-provider-versions: '{"cloudflare": {"source": "cloudflare/cloudflare", "version": "5.27.0"}}'
